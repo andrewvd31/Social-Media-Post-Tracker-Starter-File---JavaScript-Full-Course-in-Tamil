@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Social Media Post Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="brand" >Social Media Post Tracker</h1>
+      <p class="quote">Loading quote…</p>
+    </header>
+    <section class="controls">
+      <form class="form new-form">
+        <input type="text" class="input input-title title" placeholder="Post Title" />
+        <select class="input input-platform platform">
+          <option>Instagram</option>
+          <option>YouTube</option>
+          <option>Twitter</option>
+          <option>LinkedIn</option>
+        </select>
+        <input type="date" class="input input-date date" />
+        <button type="submit" class="btn btn-add">Add</button>
+      </form>
+
+      <div class="filter-row">
+        <select class="select-filter">
+          <option value="all">All Platforms</option>
+          <option>Instagram</option>
+          <option>YouTube</option>
+          <option>Twitter</option>
+          <option>LinkedIn</option>
+        </select>
+        <button class="btn btn-clear">Clear All</button>
+      </div>
+    </section>
+    <section class="list-wrap">
+      <div class="posts"></div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

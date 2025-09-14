@@ -1,0 +1,264 @@
+:root {
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --muted: #64748b;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+  --glass: rgba(0, 0, 0, 0.03);
+  --radius: 12px;
+  --gap: 12px;
+  --pad: 14px;
+  font-family: Inter, ui-sans-serif, system-ui;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #0f172a;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 6px;
+}
+
+.brand {
+  margin: 0;
+  font-size: 1.4rem;
+  letter-spacing: 0.4px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.quote {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: 1fr 160px 150px 110px;
+  gap: 10px;
+  align-items: center;
+}
+
+.input {
+  background: var(--glass);
+  border: 1px solid #e2e8f0;
+  padding: 10px 12px;
+  border-radius: 5px;
+  color: #0f172a;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.input-platform option {
+  color: #0f172a;
+}
+
+.input::placeholder {
+  color: #94a3b8;
+}
+
+.btn {
+  background: transparent;
+  border: 1px solid #cbd5e1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  color: #0f172a;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-add {
+  background: linear-gradient(90deg, #3b82f6, #60a5fa);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+}
+
+.filter-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.select-filter {
+  background: var(--glass);
+  border-radius: 5px;
+  padding: 9px 12px;
+  border: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  outline: none;
+}
+
+.select-filter option {
+  color: #0f172a;
+}
+
+.list-wrap {
+  background: #f8fafc;
+  padding: 12px;
+  border-radius: 14px;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.posts .post-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.posts .post-card h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #1e293b;
+}
+
+.posts .post-card p {
+  margin: 2px 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.delete-btn {
+  background: var(--danger);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: #fff;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  opacity: 0.9;
+}
+
+.empty {
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    gap: 10px;
+  }
+
+  .form .btn-add {
+    grid-column: span 2;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    padding: 16px;
+    gap: 14px;
+  }
+
+  .brand {
+    font-size: 1.2rem;
+    text-align: center;
+  }
+
+  .quote {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .form input,
+  .form select,
+  .form .btn-add {
+    width: 100%;
+  }
+
+  .posts .post-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .posts .post-card h3 {
+    font-size: 0.95rem;
+  }
+
+  .posts .post-card p {
+    font-size: 0.85rem;
+  }
+
+  .delete-btn {
+    align-self: flex-end;
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+}
